@@ -947,3 +947,124 @@ footer {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Premium Scanner Styles */
+.scanner-header {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.scanner-header h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.scanner-header p {
+  color: var(--text2);
+  font-size: 0.9rem;
+}
+
+.scanner-input-container {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.scanner-input-container textarea {
+  width: 100%;
+  min-height: 120px;
+  background: var(--bg3);
+  border: 1px solid var(--border-alpha-8);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  padding-bottom: 60px; /* Space for the floating button */
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.scanner-input-container textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-alpha-10);
+}
+
+.scan-btn-premium {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--grad1);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 15px var(--primary-alpha-30);
+  transition: all 0.3s;
+}
+
+.scan-btn-premium:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px var(--primary-alpha-50);
+}
+
+.scan-btn-premium .btn-icon {
+  font-size: 1.1rem;
+}
+
+.confidence-container {
+  margin-top: 20px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  border-top: 1px solid var(--border-alpha-5);
+  padding-top: 16px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  background: var(--bg3);
+  color: var(--text2);
+  border: 1px solid var(--border-alpha-8);
+}
+
+.action-btn:hover {
+  background: var(--primary-alpha-10);
+  color: var(--primary);
+  border-color: var(--primary-alpha-30);
+}
+
+.action-btn.secondary:hover {
+  background: var(--danger-alpha-10);
+  color: var(--danger);
+  border-color: var(--danger-alpha-30);
+}
+
+@media (max-width: 600px) {
+  .scan-btn-premium {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+    justify-content: center;
+  }
+  .scanner-input-container textarea {
+    padding-bottom: 16px;
+  }
+}

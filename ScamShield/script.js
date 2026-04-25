@@ -247,3 +247,33 @@ const statObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.5 });
 statNums.forEach(el => statObserver.observe(el));
+
+// Scanner Helpers
+function copyResult(type) {
+    const title = document.getElementById(type === 'hero' ? 'heroResultTitle' : 'resultTitle').textContent;
+    const details = document.getElementById(type === 'hero' ? 'heroResultDetails' : 'resultDetails').innerText;
+    const score = document.getElementById(type === 'hero' ? 'heroConfidenceScore' : 'confidenceScore').textContent;
+    
+    const text = `ScamShield Analysis:\nStatus: ${title}\nAI Confidence: ${score}\nDetails: ${details}`;
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Analysis result copied to clipboard!');
+    });
+}
+
+function clearScanner(type) {
+    if (type === 'hero') {
+        const heroScanInput = document.getElementById('heroScanInput');
+        const heroScanResult = document.getElementById('heroScanResult');
+        heroScanInput.value = '';
+        heroScanResult.style.display = 'none';
+        heroScanResult.classList.remove('active');
+        heroScanInput.focus();
+    } else {
+        const scanInput = document.getElementById('scanInput');
+        const scanResult = document.getElementById('scanResult');
+        scanInput.value = '';
+        scanResult.style.display = 'none';
+        scanResult.classList.remove('active');
+        scanInput.focus();
+    }
+}
