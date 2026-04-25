@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScamShield Blog — Latest insights, news, and tips on cybersecurity and scam prevention.">
+  <title>Blog — ScamShield</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .blog-hero { padding: 140px 0 60px; text-align: center; position: relative; overflow: hidden; }
+    .blog-hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, var(--primary-glow), transparent 70%); border-radius: 50%; pointer-events: none; }
+    .blog-hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, var(--accent-glow), transparent 70%); border-radius: 50%; pointer-events: none; }
+    .blog-hero .container { position: relative; z-index: 1; }
+    
+    .blog-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); border: 1px solid var(--primary-border); padding: 6px 16px; border-radius: 50px; font-size: .8rem; color: var(--primary); font-weight: 500; margin-bottom: 24px; }
+    .blog-hero h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 900; line-height: 1.15; margin-bottom: 20px; }
+    .blog-hero h1 span { background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .blog-hero p { font-size: 1.1rem; color: var(--text2); max-width: 600px; margin: 0 auto; }
+
+    /* BLOG GRID */
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; padding-bottom: 80px; }
+    .blog-card { background: var(--bg2); border: 1px solid rgba(255,255,255,.05); border-radius: var(--radius); overflow: hidden; transition: all .4s; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+    .blog-card:hover { transform: translateY(-8px); border-color: rgba(79,110,247,.2); box-shadow: var(--shadow); }
+    
+    .blog-img { width: 100%; height: 220px; background: var(--bg3); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .blog-img::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--primary-glow), var(--accent-glow)); }
+    .blog-img-icon { font-size: 4rem; position: relative; z-index: 1; opacity: 0.8; }
+    
+    .blog-content { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+    .blog-meta { display: flex; align-items: center; justify-content: space-between; font-size: .85rem; color: var(--text3); margin-bottom: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .blog-tag { color: var(--cyan); }
+    
+    .blog-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; line-height: 1.4; transition: color .3s; }
+    .blog-card:hover .blog-title { color: var(--blue); }
+    
+    .blog-excerpt { color: var(--text2); font-size: .95rem; line-height: 1.6; margin-bottom: 24px; flex: 1; }
+    
+    .blog-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid rgba(255,255,255,.05); padding-top: 20px; }
+    .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--grad1); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: .9rem; }
+    .author-info h4 { font-size: .9rem; font-weight: 700; color: var(--text); }
+    .author-info p { font-size: .8rem; color: var(--text3); margin: 0; }
+
+    @media(max-width: 768px) {
+      .blog-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--primary)"/><stop offset="100%" stop-color="var(--accent)"/></linearGradient></defs><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      ScamShield
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="index.html#how-it-works">How It Works</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="camera-scan.html" class="btn btn-primary nav-cta">🔍 Scan Now</a>
+      <a href="login.html" class="nav-login">Login</a>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="mobile-close">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="index.html#how-it-works">How It Works</a>
+  <a href="index.html#about">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html" class="nav-login">Login</a>
+  <a href="camera-scan.html" class="btn btn-primary">🔍 Scan Now</a>
+</div>
+
+<!-- HERO -->
+<section class="blog-hero">
+  <div class="container">
+    <div class="blog-badge">📰 ScamShield Blog</div>
+    <h1>Security Insights & <span>News</span></h1>
+    <p>Stay ahead of cybercriminals with the latest research, threat analyses, and cybersecurity tips from our expert team.</p>
+  </div>
+</section>
+
+<!-- BLOG POSTS -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="blog-grid">
+      
+      <!-- Article 1 -->
+      <a href="#" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-img-icon">🎣</div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-tag">Threat Analysis</span>
+            <span>Apr 24, 2026</span>
+          </div>
+          <h2 class="blog-title">The Evolution of AI-Generated Phishing Attacks</h2>
+          <p class="blog-excerpt">Cybercriminals are increasingly using LLMs to craft highly personalized and grammatically perfect phishing emails. Here's how to spot them.</p>
+          <div class="blog-author">
+            <div class="author-avatar">JD</div>
+            <div class="author-info">
+              <h4>John Doe</h4>
+              <p>Lead Security Researcher</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Article 2 -->
+      <a href="#" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-img-icon">🧠</div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-tag">Product Updates</span>
+            <span>Apr 15, 2026</span>
+          </div>
+          <h2 class="blog-title">Inside ScamShield V2: Smarter Heuristics</h2>
+          <p class="blog-excerpt">We've just rolled out our completely revamped optical character recognition engine for the live camera scanner. Read the technical breakdown.</p>
+          <div class="blog-author">
+            <div class="author-avatar">SK</div>
+            <div class="author-info">
+              <h4>Sarah Khan</h4>
+              <p>Head of Engineering</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Article 3 -->
+      <a href="#" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-img-icon">📱</div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-tag">Consumer Tips</span>
+            <span>Apr 02, 2026</span>
+          </div>
+          <h2 class="blog-title">Smishing: Why Text Message Scams Are Surging</h2>
+          <p class="blog-excerpt">SMS phishing, or 'smishing', is up 400% this year. Learn why attackers are targeting mobile devices and how to secure your inbox.</p>
+          <div class="blog-author">
+            <div class="author-avatar">MJ</div>
+            <div class="author-info">
+              <h4>Marcus Johnson</h4>
+              <p>Cyber Threat Analyst</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Article 4 -->
+      <a href="#" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-img-icon">🎭</div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-tag">Deepfakes</span>
+            <span>Mar 28, 2026</span>
+          </div>
+          <h2 class="blog-title">Audio Deepfakes: The New Face of Corporate Fraud</h2>
+          <p class="blog-excerpt">Scammers are cloning voices of executives to authorize wire transfers. We explore the technology behind this terrifying new trend.</p>
+          <div class="blog-author">
+            <div class="author-avatar">AL</div>
+            <div class="author-info">
+              <h4>Amanda Lee</h4>
+              <p>AI Ethics Director</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Article 5 -->
+      <a href="#" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-img-icon">🛡️</div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-tag">Best Practices</span>
+            <span>Mar 12, 2026</span>
+          </div>
+          <h2 class="blog-title">5 Zero-Trust Principles for Everyday Users</h2>
+          <p class="blog-excerpt">You don't need to be an enterprise to adopt a zero-trust mindset. Start securing your personal data with these five simple steps today.</p>
+          <div class="blog-author">
+            <div class="author-avatar">JD</div>
+            <div class="author-info">
+              <h4>John Doe</h4>
+              <p>Lead Security Researcher</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Article 6 -->
+      <a href="#" class="blog-card">
+        <div class="blog-img">
+          <div class="blog-img-icon">💼</div>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <span class="blog-tag">Company News</span>
+            <span>Feb 20, 2026</span>
+          </div>
+          <h2 class="blog-title">ScamShield Wins Best Startup at Hackathon 2026</h2>
+          <p class="blog-excerpt">We are thrilled to announce that ScamShield took home the top prize. Read about our journey and what's coming next for the platform.</p>
+          <div class="blog-author">
+            <div class="author-avatar">SK</div>
+            <div class="author-info">
+              <h4>Sarah Khan</h4>
+              <p>Head of Engineering</p>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f6ef7"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          ScamShield
+        </a>
+        <p>AI-powered scam detection for a safer internet.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="camera-scan.html">Camera Scanner</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html#about">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html" style="color:var(--text)">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="cookies.html">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ScamShield. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+const hamburger=document.querySelector('.hamburger');
+const mobileMenu=document.querySelector('.mobile-menu');
+const mobileClose=document.querySelector('.mobile-close');
+hamburger.addEventListener('click',()=>mobileMenu.classList.add('active'));
+mobileClose.addEventListener('click',()=>mobileMenu.classList.remove('active'));
+</script>
+</body>
+</html>

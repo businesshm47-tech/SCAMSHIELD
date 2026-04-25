@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScamShield — AI-powered scam detection platform. Instantly scan suspicious links and messages to protect yourself from phishing, fraud, and online scams.">
+  <title>ScamShield — Detect Scams Before They Harm You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--primary)"/><stop offset="100%" stop-color="var(--accent)"/></linearGradient></defs>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      ScamShield
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="camera-scan.html" class="btn btn-primary nav-cta">🔍 Scan Now</a>
+      <a href="login.html" class="nav-login">Login</a>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="mobile-close">&times;</button>
+  <a href="#home">Home</a>
+  <a href="#features">Features</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#about">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html" class="nav-login">Login</a>
+  <a href="camera-scan.html" class="btn btn-primary">🔍 Scan Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="hero-badge"><span class="dot"></span> AI-Powered Protection — Active</div>
+    <h1>Detect <span>Scams</span> Before They Harm You</h1>
+    <p>ScamShield uses advanced AI to instantly analyze suspicious links, messages, and emails — keeping you one step ahead of cybercriminals.</p>
+    <div class="hero-btns">
+      <a href="#scanner" class="btn btn-primary">🛡️ Start Scanning</a>
+      <a href="#how-it-works" class="btn btn-outline">Learn More →</a>
+    </div>
+    <div class="scanner-box reveal">
+      <div class="scanner-header">
+        <h3>🔎 AI Quick Scanner</h3>
+        <p>Paste any URL or message snippet for an instant risk assessment.</p>
+      </div>
+      <div class="scanner-input-container">
+        <textarea id="heroScanInput" placeholder="Paste a suspicious link or message here..."></textarea>
+        <button id="heroScanBtn" class="scan-btn-premium">
+          <span class="btn-text">Analyze with AI</span>
+          <span class="btn-icon">⚡</span>
+        </button>
+      </div>
+      
+      <div class="scan-loader" id="heroScanLoader" style="display:none;">
+        <div class="loader-spinner"></div>
+        <p>Scanning with AI Engine...</p>
+      </div>
+      
+      <div class="scan-result" id="heroScanResult" style="display:none;">
+        <div class="result-header">
+          <div class="result-icon" id="heroResultIcon">✓</div>
+          <div>
+            <div class="result-title" id="heroResultTitle">Analyzing...</div>
+          </div>
+        </div>
+        <div class="result-details" id="heroResultDetails"></div>
+        <div class="confidence-container">
+          <div class="confidence-label">
+            <span>AI Risk Score Match</span>
+            <span id="heroConfidenceScore">0%</span>
+          </div>
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="heroConfidenceFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO SCANNER -->
+<section id="scanner" style="padding-top:60px">
+  <div class="container text-center">
+    <span class="section-label reveal">Live Scanner</span>
+    <h2 class="section-title reveal">Try the ScamShield Scanner</h2>
+    <p class="section-sub reveal">Paste any URL, email snippet, or suspicious message below to get an instant AI risk assessment.</p>
+    <div class="scanner-box reveal" style="margin-bottom:0">
+      <div class="scanner-header">
+        <h3>🔬 Deep Threat Analysis</h3>
+        <p>Advanced heuristic scanning for complex phishing attempts and social engineering.</p>
+      </div>
+      <div class="scanner-input-container">
+        <textarea id="scanInput" placeholder="e.g. urgent: verify your bank account at http://secure-login-update.ru/verify-now"></textarea>
+        <button id="scanBtn" class="scan-btn-premium">
+          <span class="btn-text">Run Deep Analysis</span>
+          <span class="btn-icon">🛡️</span>
+        </button>
+      </div>
+      <div class="scan-loader" id="scanLoader" style="display:none;">
+        <div class="loader-spinner"></div>
+        <p>Decrypting patterns and analyzing risk...</p>
+      </div>
+      <div class="scan-result" id="scanResult" style="display:none;">
+        <div class="result-header">
+          <div class="result-icon" id="resultIcon">✓</div>
+          <div>
+            <div class="result-title" id="resultTitle">Safe</div>
+          </div>
+        </div>
+        <div class="result-details" id="resultDetails"></div>
+        <div class="confidence-container">
+          <div class="confidence-label">
+            <span>AI Risk Score Match</span>
+            <span id="confidenceScore">0%</span>
+          </div>
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="confidenceFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container text-center">
+    <span class="section-label reveal">Features</span>
+    <h2 class="section-title reveal">Why Choose ScamShield?</h2>
+    <p class="section-sub reveal">Comprehensive protection powered by cutting-edge artificial intelligence.</p>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔗</div>
+        <h3>Link Scanner</h3>
+        <p>Instantly analyzes URLs for phishing indicators, domain spoofing, and malicious redirects in real-time.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🧠</div>
+        <h3>AI Detection</h3>
+        <p>Machine learning models trained on millions of scam patterns to detect sophisticated fraud attempts.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📧</div>
+        <h3>Message Analysis</h3>
+        <p>Scan emails, SMS, and chat messages for social engineering tactics and manipulation patterns.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🛡️</div>
+        <h3>Real-Time Alerts</h3>
+        <p>Get instant notifications and detailed risk reports before you click on dangerous content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" style="background:var(--bg2)">
+  <div class="container text-center">
+    <span class="section-label reveal">How It Works</span>
+    <h2 class="section-title reveal">Three Simple Steps</h2>
+    <p class="section-sub reveal">Protecting yourself from scams has never been easier.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Paste Your Content</h3>
+        <p>Copy any suspicious link, email, or message and paste it into the ScamShield scanner.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>AI Analyzes Instantly</h3>
+        <p>Our AI engine cross-references threat databases and pattern analysis in milliseconds.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Get Your Results</h3>
+        <p>Receive a clear risk rating with detailed explanations and actionable safety advice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="container text-center">
+    <span class="section-label reveal">Trusted By Thousands</span>
+    <h2 class="section-title reveal">ScamShield in Numbers</h2>
+    <p class="section-sub reveal">Join the growing community of users who stay safe online with ScamShield.</p>
+    <div class="stats-row reveal">
+      <div class="stat"><div class="stat-num" data-count="2500000" data-suffix="+">0</div><p>Scans Performed</p></div>
+      <div class="stat"><div class="stat-num" data-count="98" data-suffix="%">0</div><p>Detection Accuracy</p></div>
+      <div class="stat"><div class="stat-num" data-count="150000" data-suffix="+">0</div><p>Users Protected</p></div>
+      <div class="stat"><div class="stat-num" data-count="500" data-suffix="ms">0</div><p>Avg. Scan Time</p></div>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial reveal">
+        <p>"ScamShield caught a phishing email that my Gmail spam filter missed. It saved me from entering my bank credentials on a fake site."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AK</div>
+          <div><div class="testimonial-name">Arun Kumar</div><div class="testimonial-role">Software Engineer</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p>"I use ScamShield daily for my e-commerce business. It helps me verify suspicious supplier links before I click anything."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SP</div>
+          <div><div class="testimonial-name">Sarah Patel</div><div class="testimonial-role">Business Owner</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p>"As a cybersecurity professional, I recommend ScamShield to everyone. The AI analysis is impressively accurate and fast."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MR</div>
+          <div><div class="testimonial-name">Michael Rodriguez</div><div class="testimonial-role">Security Analyst</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg2)">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text reveal">
+        <span class="section-label">About Us</span>
+        <h2 class="section-title">Building a Safer Internet</h2>
+        <p>ScamShield was born from a simple mission: to make the internet safer for everyone. Our team of cybersecurity experts and AI researchers work tirelessly to stay ahead of evolving scam tactics.</p>
+        <p>We believe that powerful security tools should be accessible to all — not just large corporations. That's why ScamShield is free to use and designed for anyone, regardless of technical expertise.</p>
+        <p>Our AI models are continuously trained on the latest scam patterns, ensuring you always have the most up-to-date protection available at your fingertips.</p>
+        <a href="#scanner" class="btn btn-primary" style="margin-top:16px">Try It Now →</a>
+      </div>
+      <div class="about-visual reveal">
+        <span class="shield-icon">🛡️</span>
+        <h3 style="margin-bottom:8px">Our Mission</h3>
+        <p>Empowering individuals and businesses with AI-driven scam detection to create a safer digital world for everyone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box reveal">
+      <span class="section-label">Get Started</span>
+      <h2>Ready to Protect Yourself?</h2>
+      <p>Start scanning suspicious links and messages for free. No signup required — just paste and scan.</p>
+      <a href="#scanner" class="btn btn-primary" style="padding:14px 36px;font-size:1rem">🔍 Start Free Scan</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="margin-bottom:4px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--primary)"/><stop offset="100%" stop-color="var(--accent)"/></linearGradient></defs>
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          ScamShield
+        </a>
+        <p>AI-powered scam detection for a safer internet. Protecting users worldwide since 2025.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="camera-scan.html">Camera Scanner</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="cookies.html">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 ScamShield. All rights reserved. Built with ❤️ for a safer internet.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Scanner — ScamShield</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .camera-hero { padding: 120px 0 60px; text-align: center; position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+    .camera-hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, var(--primary-glow), transparent 70%); border-radius: 50%; pointer-events: none; }
+    .camera-hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, var(--accent-glow), transparent 70%); border-radius: 50%; pointer-events: none; }
+    .camera-hero .container { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; }
+    
+    .camera-title { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900; margin-bottom: 12px; }
+    .camera-title span { background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .camera-sub { color: var(--text2); font-size: 1.05rem; max-width: 600px; margin: 0 auto 32px; }
+
+    .scanner-interface { background: var(--bg2); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); width: 100%; max-width: 640px; }
+    
+    .video-container { position: relative; width: 100%; aspect-ratio: 4/3; background: #000; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--primary-border); }
+    #cameraStream { width: 100%; height: 100%; object-fit: cover; }
+    
+    /* Viewfinder frame */
+    .viewfinder { position: absolute; inset: 20px; border: 2px dashed rgba(255,255,255,0.4); border-radius: 12px; pointer-events: none; }
+    .viewfinder::before, .viewfinder::after { content: ''; position: absolute; width: 40px; height: 40px; border: 4px solid var(--blue); pointer-events: none; }
+    .viewfinder::before { top: -2px; left: -2px; border-right: none; border-bottom: none; border-top-left-radius: 12px; }
+    .viewfinder::after { bottom: -2px; right: -2px; border-left: none; border-top: none; border-bottom-right-radius: 12px; }
+    
+    /* Scanning laser line */
+    .laser { position: absolute; width: 100%; height: 2px; background: var(--cyan); box-shadow: 0 0 15px 5px rgba(6,182,212,0.4); top: 0; left: 0; animation: scanAnim 2.5s ease-in-out infinite; display: none; }
+    @keyframes scanAnim { 0% { top: 5%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 95%; opacity: 0; } }
+
+    /* Overlay messages */
+    .cam-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; display: none; }
+    .cam-overlay.active { display: flex; }
+    .cam-overlay p { color: #fff; font-weight: 600; margin-top: 16px; font-size: 1.1rem; }
+    
+    .spinner { width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.1); border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; }
+    
+    .cam-controls { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cam-btn { padding: 14px 28px; border-radius: 50px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; transition: all .3s; display: flex; align-items: center; gap: 8px; font-family: inherit; }
+    .btn-capture { background: var(--grad1); color: #fff; box-shadow: 0 4px 20px rgba(79,110,247,0.4); }
+    .btn-capture:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,110,247,0.6); }
+    .btn-switch { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-switch:hover { background: rgba(255,255,255,0.15); }
+
+    /* Result Box (reused styles) */
+    .scan-result { display: none; padding: 24px; border-radius: var(--radius-sm); margin-top: 24px; animation: fadeUp .4s; text-align: left; }
+    .scan-result.active { display: block; }
+    .scan-result.safe { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); }
+    .scan-result.suspicious { background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.2); }
+    .scan-result.dangerous { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); }
+    
+    .result-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .result-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .safe .result-icon { background: rgba(34,197,94,0.15); color: var(--green); }
+    .suspicious .result-icon { background: rgba(234,179,8,0.15); color: var(--yellow); }
+    .dangerous .result-icon { background: rgba(239,68,68,0.15); color: var(--red); }
+    
+    .result-title { font-weight: 800; font-size: 1.2rem; margin-bottom: 4px; }
+    .safe .result-title { color: var(--green); }
+    .suspicious .result-title { color: var(--yellow); }
+    .dangerous .result-title { color: var(--red); }
+    
+    .result-details { font-size: .95rem; color: var(--text2); margin-bottom: 20px; line-height: 1.5; }
+    
+    .confidence-bar { height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; margin-top: 8px; }
+    .confidence-fill { height: 100%; border-radius: 10px; transition: width 1s ease; width: 0%; }
+    .safe .confidence-fill { background: var(--green); }
+    .suspicious .confidence-fill { background: var(--yellow); }
+    .dangerous .confidence-fill { background: var(--red); }
+    .confidence-label { font-size: .85rem; color: var(--text3); margin-top: 8px; display: flex; justify-content: space-between; font-weight: 600; }
+    
+    .btn-reset { margin-top: 24px; padding: 10px 24px; border-radius: 50px; background: transparent; border: 1px solid var(--blue); color: var(--blue); cursor: pointer; transition: all .3s; font-weight: 600; width: 100%; font-family: inherit; }
+    .btn-reset:hover { background: rgba(79,110,247,.1); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--primary)"/><stop offset="100%" stop-color="var(--accent)"/></linearGradient></defs><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      ScamShield
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="index.html#how-it-works">How It Works</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="camera-scan.html" class="btn btn-primary nav-cta">🔍 Scan Now</a>
+      <a href="login.html" class="nav-login">Login</a>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="mobile-close">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="index.html#how-it-works">How It Works</a>
+  <a href="index.html#about">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html" class="nav-login">Login</a>
+  <a href="camera-scan.html" class="btn btn-primary">🔍 Scan Now</a>
+</div>
+
+<!-- CAMERA SCANNER SECTION -->
+<section class="camera-hero">
+  <div class="container">
+    <h1 class="camera-title">Live <span>Optical Scan</span></h1>
+    <p class="camera-sub">Point your camera at a suspicious SMS, email on another screen, or a QR code. Our AI will extract the text and analyze the threat in real-time.</p>
+
+    <div class="scanner-interface">
+      <div class="video-container" id="videoContainer">
+        <video id="cameraStream" autoplay playsinline muted></video>
+        <div class="viewfinder" id="viewfinder"></div>
+        <div class="laser" id="laser"></div>
+        
+        <div class="cam-overlay" id="camOverlay">
+          <div class="spinner"></div>
+          <p id="overlayText">Requesting camera access...</p>
+        </div>
+      </div>
+      
+      <div class="cam-controls" id="camControls">
+        <button class="cam-btn btn-capture" id="captureBtn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Capture & Analyze
+        </button>
+        <button class="cam-btn btn-switch" id="switchBtn" style="display:none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+        </button>
+      </div>
+
+      <!-- Result Section -->
+      <div class="scan-result" id="camResult">
+        <div class="result-header">
+          <div class="result-icon" id="resIcon"></div>
+          <div>
+            <div class="result-title" id="resTitle"></div>
+            <div style="font-size:.85rem; color:var(--text3)">Optical Character Extraction: Complete</div>
+          </div>
+        </div>
+        <div class="result-details" id="resDetails"></div>
+        <div>
+          <div class="confidence-label"><span>AI Confidence Match</span><span id="resScore">0%</span></div>
+          <div class="confidence-bar"><div class="confidence-fill" id="resFill"></div></div>
+        </div>
+        <button class="btn-reset" id="resetBtn">Scan Another</button>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f6ef7"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          ScamShield
+        </a>
+        <p>AI-powered scam detection for a safer internet.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="camera-scan.html">Camera Scanner</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html#about">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="careers.html">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="cookies.html">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ScamShield. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu
+const hamburger=document.querySelector('.hamburger');
+const mobileMenu=document.querySelector('.mobile-menu');
+const mobileClose=document.querySelector('.mobile-close');
+hamburger.addEventListener('click',()=>mobileMenu.classList.add('active'));
+mobileClose.addEventListener('click',()=>mobileMenu.classList.remove('active'));
+
+// Camera Logic
+const video = document.getElementById('cameraStream');
+const overlay = document.getElementById('camOverlay');
+const overlayText = document.getElementById('overlayText');
+const captureBtn = document.getElementById('captureBtn');
+const switchBtn = document.getElementById('switchBtn');
+const laser = document.getElementById('laser');
+const camControls = document.getElementById('camControls');
+const resultBox = document.getElementById('camResult');
+const resetBtn = document.getElementById('resetBtn');
+
+let currentStream = null;
+let useFrontCamera = false;
+
+async function initCamera() {
+  overlay.classList.add('active');
+  overlayText.textContent = "Requesting camera access...";
+  
+  if (currentStream) {
+    currentStream.getTracks().forEach(track => track.stop());
+  }
+
+  const constraints = {
+    video: { facingMode: useFrontCamera ? "user" : "environment" },
+    audio: false
+  };
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia(constraints);
+    currentStream = stream;
+    video.srcObject = stream;
+    
+    video.onloadedmetadata = () => {
+      overlay.classList.remove('active');
+      captureBtn.disabled = false;
+      
+      // Check if multiple cameras exist to show switch button
+      navigator.mediaDevices.enumerateDevices().then(devices => {
+        const videoInputs = devices.filter(device => device.kind === 'videoinput');
+        if (videoInputs.length > 1) {
+          switchBtn.style.display = 'flex';
+        }
+      });
+    };
+  } catch (err) {
+    console.error("Camera access denied or error:", err);
+    overlayText.textContent = "Camera access denied. Please allow permissions.";
+    document.querySelector('.spinner').style.display = 'none';
+  }
+}
+
+switchBtn.addEventListener('click', () => {
+  useFrontCamera = !useFrontCamera;
+  initCamera();
+});
+
+captureBtn.addEventListener('click', () => {
+  // Pause video to "capture" frame
+  video.pause();
+  laser.style.display = 'block'; // Show scanning laser
+  captureBtn.disabled = true;
+  switchBtn.style.display = 'none';
+  
+  overlay.classList.add('active');
+  overlay.style.backgroundColor = 'rgba(0,0,0,0.6)';
+  overlayText.textContent = "Extracting text via OCR...";
+  
+  // Simulate OCR and AI Analysis
+  setTimeout(() => {
+    overlayText.textContent = "Analyzing threat patterns...";
+    
+    setTimeout(() => {
+      laser.style.display = 'none';
+      overlay.classList.remove('active');
+      camControls.style.display = 'none';
+      
+      showSimulatedResult();
+    }, 1500);
+  }, 1500);
+});
+
+function showSimulatedResult() {
+  // Randomly generate a result for the demo
+  const rand = Math.random();
+  let result = {};
+  
+  if (rand > 0.6) {
+    result = {
+      level: 'dangerous',
+      title: '⚠ Dangerous — Phishing Detected',
+      icon: '✕',
+      score: 85 + Math.floor(Math.random() * 14),
+      details: 'Extracted text contains urgent payment demands and a known malicious URL pattern (e.g. bit.ly redirect to a fake bank login). Do not interact with this message.'
+    };
+  } else if (rand > 0.3) {
+    result = {
+      level: 'suspicious',
+      title: '⚡ Suspicious — High Pressure Tactics',
+      icon: '!',
+      score: 55 + Math.floor(Math.random() * 20),
+      details: 'Text indicates a "limited time offer" with excessive capitalization. Sender cannot be verified. Exercise caution before clicking any links.'
+    };
+  } else {
+    result = {
+      level: 'safe',
+      title: '✅ Safe — No Threats Detected',
+      icon: '✓',
+      score: 80 + Math.floor(Math.random() * 18),
+      details: 'No known malicious patterns, urgent language, or unsafe URLs detected in the scanned text.'
+    };
+  }
+
+  document.getElementById('resIcon').textContent = result.icon;
+  document.getElementById('resTitle').textContent = result.title;
+  document.getElementById('resDetails').textContent = result.details;
+  document.getElementById('resScore').textContent = result.score + '%';
+  
+  resultBox.className = 'scan-result active ' + result.level;
+  
+  setTimeout(() => {
+    document.getElementById('resFill').style.width = result.score + '%';
+  }, 100);
+}
+
+resetBtn.addEventListener('click', () => {
+  resultBox.classList.remove('active');
+  document.getElementById('resFill').style.width = '0%';
+  camControls.style.display = 'flex';
+  captureBtn.disabled = false;
+  if(switchBtn.style.display !== 'none' || true) {
+     // Recheck cameras
+     navigator.mediaDevices.enumerateDevices().then(devices => {
+        const videoInputs = devices.filter(device => device.kind === 'videoinput');
+        if (videoInputs.length > 1) switchBtn.style.display = 'flex';
+     });
+  }
+  video.play();
+});
+
+// Initialize on load
+window.addEventListener('DOMContentLoaded', initCamera);
+
+</script>
+</body>
+</html>

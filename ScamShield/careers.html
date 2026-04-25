@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers — ScamShield</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .careers-hero { padding: 140px 0 60px; text-align: center; position: relative; overflow: hidden; }
+    .careers-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 900; margin-bottom: 16px; }
+    .careers-hero h1 span { background: var(--grad1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .jobs-list { max-width: 800px; margin: 0 auto 80px; }
+    .job-card { background: var(--bg2); border: 1px solid rgba(255,255,255,.05); border-radius: var(--radius); padding: 32px; margin-bottom: 24px; transition: all .3s; display: flex; justify-content: space-between; align-items: center; }
+    .job-card:hover { transform: translateY(-4px); border-color: rgba(79,110,247,.2); box-shadow: var(--shadow); }
+    .job-info h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .job-meta { display: flex; gap: 16px; color: var(--text2); font-size: .9rem; }
+    .job-meta span { display: flex; align-items: center; gap: 6px; }
+    
+    @media(max-width: 768px) {
+        .job-card { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f6ef7"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      ScamShield
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="index.html#how-it-works">How It Works</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="camera-scan.html" class="btn btn-primary nav-cta">🔍 Scan Now</a>
+      <a href="login.html" class="nav-login">Login</a>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+  <button class="mobile-close">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="features.html">Features</a>
+  <a href="index.html#how-it-works">How It Works</a>
+  <a href="index.html#about">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html" class="nav-login">Login</a>
+  <a href="camera-scan.html" class="btn btn-primary">🔍 Scan Now</a>
+</div>
+
+<!-- HERO -->
+<section class="careers-hero">
+  <div class="container">
+    <h1>Join the Fight Against <span>Cyber Scams</span></h1>
+    <p style="color:var(--text2); max-width:600px; margin: 0 auto;">We're looking for passionate engineers, researchers, and designers to help us build a safer internet for everyone.</p>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="jobs-list">
+      
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Senior AI / ML Engineer</h3>
+          <div class="job-meta">
+            <span>📍 Remote</span>
+            <span>💼 Full-time</span>
+            <span>🧠 Engineering</span>
+          </div>
+        </div>
+        <a href="mailto:businesshm47@gmail.com?subject=Application:%20Senior%20AI%20Engineer" class="btn btn-outline">Apply Now</a>
+      </div>
+
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Cybersecurity Analyst</h3>
+          <div class="job-meta">
+            <span>📍 Bengaluru, India</span>
+            <span>💼 Full-time</span>
+            <span>🛡️ Security</span>
+          </div>
+        </div>
+        <a href="mailto:businesshm47@gmail.com?subject=Application:%20Cybersecurity%20Analyst" class="btn btn-outline">Apply Now</a>
+      </div>
+
+      <div class="job-card">
+        <div class="job-info">
+          <h3>Frontend Developer (React/Vue)</h3>
+          <div class="job-meta">
+            <span>📍 Remote</span>
+            <span>💼 Full-time</span>
+            <span>💻 Engineering</span>
+          </div>
+        </div>
+        <a href="mailto:businesshm47@gmail.com?subject=Application:%20Frontend%20Developer" class="btn btn-outline">Apply Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f6ef7"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          ScamShield
+        </a>
+        <p>AI-powered scam detection for a safer internet.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="features.html">Features</a>
+        <a href="camera-scan.html">Camera Scanner</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html#about">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="careers.html" style="color:var(--text)">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="cookies.html">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ScamShield. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const hamburger=document.querySelector('.hamburger');
+const mobileMenu=document.querySelector('.mobile-menu');
+const mobileClose=document.querySelector('.mobile-close');
+hamburger.addEventListener('click',()=>mobileMenu.classList.add('active'));
+mobileClose.addEventListener('click',()=>mobileMenu.classList.remove('active'));
+</script>
+</body>
+</html>
